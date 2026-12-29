@@ -1,0 +1,42 @@
+{
+  "name": "dmarcping-mcp",
+  "version": "1.0.0",
+  "description": "Official Model Context Protocol (MCP) server for DMARCPing — live website, DMARC/SPF/DKIM, SSL/TLS, DNS, robots.txt, GCLID/UTM redirect, XML Sitemap, and e-commerce XML/YML product feed audits.",
+  "type": "module",
+  "main": "index.mjs",
+  "bin": {
+    "dmarcping-mcp": "./index.mjs"
+  },
+  "scripts": {
+    "start": "node index.mjs",
+    "test": "node test-introspect.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "dmarc",
+    "spf",
+    "dkim",
+    "dns",
+    "ssl",
+    "sitemap",
+    "xml-feed",
+    "google-merchant",
+    "seo",
+    "monitoring",
+    "dmarcping"
+  ],
+  "author": "Volodymyr Tymko <support@dmarcping.com> (https://dmarcping.com)",
+  "license": "MIT",
+  "homepage": "https://dmarcping.com/mcp-server",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Timkovova/dmarcping-mcp.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1"
+  }
+}
