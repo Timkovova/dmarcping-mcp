@@ -110,3 +110,8 @@ Validate E-Commerce XML product feeds (Google Merchant Center / RSS / Atom) for 
 ## License
 
 MIT License — see [LICENSE](./LICENSE).
+
+## Directory & Links
+
+- Listed in [Glama MCP Servers](https://glama.ai/mcp/servers) and [Awesome MCP Servers](https://github.com/punkpeye/awesome-mcp-servers)
+- [DMARCPing MCP Server Documentation](https://dmarcping.com/mcp-server)
