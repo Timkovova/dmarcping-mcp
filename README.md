@@ -1,15 +1,16 @@
 # DMARCPing MCP Server
 
+[![npm version](https://img.shields.io/npm/v/dmarcping-mcp.svg)](https://www.npmjs.com/package/dmarcping-mcp)
 [![Timkovova/dmarcping-mcp MCP server](https://glama.ai/mcp/servers/Timkovova/dmarcping-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Timkovova/dmarcping-mcp)
 
 Official **Model Context Protocol (MCP)** server for [DMARCPing](https://dmarcping.com/mcp-server) — live website, DMARC/SPF/DKIM, SSL/TLS, DNS, `robots.txt`, GCLID/UTM redirect, XML Sitemap, and E-Commerce XML/YML product feed audits.
 
-Supports **both** zero-install **Streamable HTTP** (`https://dmarcping.com/mcp`) and local **stdio / Docker** (`npx github:Timkovova/dmarcping-mcp` or `docker run -i`). Zero API key required.
+Supports **both** zero-install **Streamable HTTP** (`https://dmarcping.com/mcp`) and local **stdio / npx / Docker** (`npx -y dmarcping-mcp`). Zero API key required.
 
 ## Endpoints & Discovery
 
 - **Streamable HTTP Endpoint:** `https://dmarcping.com/mcp`
-- **Local Stdio Command:** `npx -y github:Timkovova/dmarcping-mcp`
+- **Local Stdio Command:** `npx -y dmarcping-mcp`
 - **Authentication:** None required (zero API key)
 - **Discovery Manifest:** [`https://dmarcping.com/.well-known/mcp.json`](https://dmarcping.com/.well-known/mcp.json)
 - **Server Card:** [`https://dmarcping.com/.well-known/mcp-server-card.json`](https://dmarcping.com/.well-known/mcp-server-card.json)
@@ -31,24 +32,17 @@ Add to Claude Desktop (`claude_desktop_config.json`), Claude Code (`.mcp.json`),
 }
 ```
 
-### Option B: Local Stdio via `npx` or Docker
+### Option B: Local Stdio via `npx`
 
 ```json
 {
   "mcpServers": {
     "dmarcping": {
       "command": "npx",
-      "args": ["-y", "github:Timkovova/dmarcping-mcp"]
+      "args": ["-y", "dmarcping-mcp"]
     }
   }
 }
-```
-
-Or via Docker:
-
-```bash
-docker build -t dmarcping-mcp .
-docker run -i --rm dmarcping-mcp
 ```
 
 ### VS Code Copilot (`.vscode/mcp.json`)
@@ -66,29 +60,12 @@ docker run -i --rm dmarcping-mcp
 
 ## Available Tools (6 Live Read-Only Tools)
 
-### 1. `audit_domain`
-Run a comprehensive domain health audit covering HTTP status, TTFB, SSL/TLS certificate expiry, `robots.txt`, and email authentication (DMARC, SPF, DKIM) with a `0–100` score.
-- **Example prompt:** *"Audit the domain dmarcping.com for SSL, DNS, DMARC, and SPF health."*
-
-### 2. `check_dns_records`
-Inspect live DNS records (`A`, `AAAA`, `MX`, `TXT`, `CNAME`, `NS`, and `_dmarc` TXT) for any public domain.
-- **Example prompt:** *"Check all DNS, MX, SPF, and DMARC records for example.com."*
-
-### 3. `check_robots_indexing`
-Fetch and analyze `robots.txt` rules, crawl directives, sitemap references, `X-Robots-Tag`, canonical URL, and meta `noindex` directives.
-- **Example prompt:** *"Check if https://example.com/ is indexable by Googlebot and AI crawlers."*
-
-### 4. `check_redirect_chain`
-Trace full HTTP 301/302 redirect chains and verify whether PPC tracking parameters (`gclid`, `fbclid`, `utm_*`) survive intact across hops.
-- **Example prompt:** *"Trace redirects for https://example.com/?gclid=test123&utm_source=google and check if parameters survive."*
-
-### 5. `validate_sitemap_xml`
-Fetch and validate XML sitemaps and sitemap indexes for well-formed XML, URL count, gzip support, and live HTTP 404 sampling.
-- **Example prompt:** *"Validate the XML sitemap at https://example.com/sitemap.xml."*
-
-### 6. `validate_product_feed_xml`
-Validate E-Commerce XML/YML product feeds (Google Merchant Center, Shopify, WooCommerce, PrestaShop, Prom, Ceneo, Heureka) for schema compliance, missing prices/titles, and dead product URLs.
-- **Example prompt:** *"Validate our Google Shopping XML product feed at https://example.com/feed.xml."*
+1. **`audit_domain`** — Comprehensive domain health audit: HTTP status, TTFB, SSL expiry, `robots.txt`, DMARC, SPF, DKIM, and `0–100` score.
+2. **`check_dns_records`** — Live DNS records (`A`, `AAAA`, `MX`, `TXT`, `CNAME`, `NS`, `_dmarc` TXT).
+3. **`check_robots_indexing`** — `robots.txt` rules, `X-Robots-Tag`, canonical URL, and meta `noindex` directives.
+4. **`check_redirect_chain`** — Full HTTP 301/302 redirect trace + `gclid`, `fbclid`, `utm_*` preservation check.
+5. **`validate_sitemap_xml`** — XML sitemap & sitemap index syntax, URL count, gzip support, and live HTTP 404 sampling.
+6. **`validate_product_feed_xml`** — E-Commerce XML/YML product feed validation (Google Merchant, Shopify, WooCommerce, PrestaShop, Prom, Ceneo, Heureka).
 
 ## License
 
