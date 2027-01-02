@@ -2,6 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/dmarcping-mcp.svg)](https://www.npmjs.com/package/dmarcping-mcp)
 [![Timkovova/dmarcping-mcp MCP server](https://glama.ai/mcp/servers/Timkovova/dmarcping-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Timkovova/dmarcping-mcp)
+[![M8ven Score](https://m8ven.ai/badge/mcp/timkovova-dmarcping-mcp-g7fqhn?v=596e4e34240b742f2e0ea5fedaf939fd)](https://m8ven.ai/mcp/timkovova-dmarcping-mcp-g7fqhn?s=readme)
 
 Official **Model Context Protocol (MCP)** server for [DMARCPing](https://dmarcping.com/mcp-server) — live website, DMARC/SPF/DKIM, SSL/TLS, DNS, `robots.txt`, GCLID/UTM redirect, XML Sitemap, and E-Commerce XML/YML product feed audits.
 
